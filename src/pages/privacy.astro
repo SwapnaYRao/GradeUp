@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy" description="How Grade UP uses the information you send us.">
+  <section class="section"><div class="wrap prose">
+    <p class="label">Privacy</p>
+    <h1 class="h1" style="margin:16px 0 28px">A short, plain privacy note</h1>
+    <p>When you send a message through our contact form, we receive your name, business, email address and message. We use them only to reply to you and, if we work together, to run the project.</p>
+    <p>We don't sell or share your details, and we don't add you to a mailing list unless you ask. This site uses no advertising or tracking cookies. Form messages are stored by our website host, Netlify, and in our email inbox.</p>
+    <p>You can ask us to see, correct or delete what we hold about you at any time: email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p class="muted">Last updated December 2026.</p>
+  </div></section>
+</Base>

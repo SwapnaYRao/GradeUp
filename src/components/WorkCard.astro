@@ -1,0 +1,31 @@
+---
+import { statusLabel } from '../data/status';
+interface Props { entry: any; }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<a class={`wc reveal c-${d.colour}`} href={`/work/${entry.id}/`} data-cat={d.category}>
+  <span class="wc-art" aria-hidden="true">
+    {d.status === 'open' ? <span class="wc-open">Your project<br />here?</span> : <span class="wc-glyph">{d.glyph ?? d.title.split(' ')[0]}</span>}
+  </span>
+  <span class="wc-meta"><span class={`tag ${d.status === 'open' ? 'open' : d.status === 'concept' ? 'concept' : 'client'}`}>{statusLabel[d.status as keyof typeof statusLabel]}</span><span class="label">{d.category}</span></span>
+  <span class="h3">{d.title}</span>
+  <span class="muted">{d.summary}</span>
+</a>
+<style>
+  .wc { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+  .wc-art { aspect-ratio: 4 / 3; display: grid; place-items: end start; padding: 24px; overflow: hidden; position: relative; transition: transform .35s var(--ease); }
+  .wc:hover .wc-art { transform: translateY(-6px); }
+  .wc-glyph { font: 800 clamp(48px, 6vw, 96px)/.9 var(--display); letter-spacing: -.04em; }
+  .wc-open { font: italic 400 clamp(32px, 3.4vw, 48px)/1 var(--serif); }
+  .wc-art::after { content: ""; position: absolute; right: 24px; top: 24px; width: 18px; height: 18px; background: var(--orange); border-radius: 999px; }
+  .c-forest .wc-art { background: var(--forest); color: var(--ivory); }
+  .c-sage .wc-art { background: var(--sage); color: var(--forest); }
+  .c-charcoal .wc-art { background: var(--charcoal); color: var(--ivory); }
+  .c-ivory .wc-art { background: var(--paper); border: 1.5px dashed var(--muted); color: var(--charcoal); }
+  .c-orange .wc-art { background: var(--orange); color: var(--charcoal); }
+  .c-orange .wc-art::after { background: var(--charcoal); }
+  .wc-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .wc .h3 { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .wc:hover .h3 { text-decoration-color: var(--orange); }
+</style>

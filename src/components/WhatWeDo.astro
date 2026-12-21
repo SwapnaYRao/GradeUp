@@ -1,0 +1,140 @@
+---
+// Home page "What we do": four connected capabilities told as one scroll story.
+// The capabilities scroll past while a sticky panel shows each one as its own 3D composition:
+// Discover (scattered pieces, one opportunity found) → Experience (a customer route, a better path)
+// → Design (pieces assembling into one brand) → Growth (a stair that builds itself).
+import { pillars } from '../data/content';
+import PillarIcon from './PillarIcon.astro';
+---
+<div class="wwd" data-wwd>
+  <div class="w-stage">
+    <div class="w-frame">
+      {pillars.map((p, i) => (
+        <div class:list={['w-layer scene', { on: i === 0 }]} data-scene={p.scene} data-layer={i}
+             data-progress-key={`wwd-p-${i}`} data-ext-key={`wwd-p-${i}`} data-active-key={`wwd-on-${i}`}
+             data-static-progress="0.9" data-static-ext="1" aria-hidden="true">
+          <div class="fallback w-fb"><PillarIcon name={p.name} size={96} /></div>
+        </div>
+      ))}
+      <p class="w-caption" aria-hidden="true"><span class="label" data-num>01</span> <span data-caption>{pillars[0].name}</span></p>
+    </div>
+    <ol class="w-steps-bar" aria-hidden="true">
+      {pillars.map((p, i) => <li class:list={[{ on: i === 0 }]} data-dot={i} style={`--i:${i}`}><span>{p.name}</span></li>)}
+    </ol>
+  </div>
+
+  <ol class="w-list">
+    {pillars.map((p, i) => (
+      <li class:list={['w-item', { on: i === 0 }]} data-item={i}>
+        <span class="w-num">0{i + 1}</span>
+        <h3 class="w-name">{p.name}</h3>
+        <p class="w-text">{p.promise}</p>
+        <ul class="w-services" aria-label={`${p.name} services`}>{p.services.map((s) => <li>{s}</li>)}</ul>
+        <a class="w-more" href={`/what-we-do/#${p.slug}`}>More on {p.name.toLowerCase()} <span aria-hidden="true">↗</span></a>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { setExt } from '../scripts/three/ext';
+  import '../scripts/three/boot';
+
+  const root = document.querySelector<HTMLElement>('[data-wwd]');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('.w-item')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const layers = [...root.querySelectorAll<HTMLElement>('.w-layer')];
+    const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+    const num = root.querySelector<HTMLElement>('[data-num]')!;
+    const stage = root.querySelector<HTMLElement>('.w-stage')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const span = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    let value = 0; // 0–3 through the four capabilities
+    let active = -1;
+
+    // Each composition plays out while its capability is in view
+    setExt('wwd-p-0', () => span(value, 0.05, 0.7)); // Discover: scattered pieces → one opportunity found
+    setExt('wwd-p-1', () => 0.08 + span(value, 0.9, 1.55) * 0.6); // Experience: the better route appears
+    setExt('wwd-p-2', () => 0.1 + span(value, 1.85, 2.5) * 0.6); // Design: pieces come together
+    setExt('wwd-p-3', () => 0.08 + span(value, 2.75, 3.4) * 0.6); // Growth: the stair builds
+    layers.forEach((_, i) => setExt(`wwd-on-${i}`, () => (i === active ? 1 : 0)));
+
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      items.forEach((s, k) => s.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
+      layers.forEach((l, k) => l.classList.toggle('on', k === i));
+      caption.textContent = items[i].querySelector('.w-name')!.textContent;
+      num.textContent = `0${i + 1}`;
+    };
+    setActive(0);
+
+    const onScroll = () => {
+      // on phones the sticky panel covers the top of the screen, so read the item just below it
+      const mid = Math.max(innerHeight * 0.5, Math.min(innerHeight * 0.8, stage.getBoundingClientRect().bottom + 60));
+      const tops = items.map((s) => s.getBoundingClientRect().top);
+      let i = 0;
+      tops.forEach((t, k) => { if (t < mid) i = k; });
+      const next = tops[i + 1] ?? tops[i] + innerHeight;
+      value = Math.min(3, i + span(mid, tops[i], next));
+      setActive(i);
+    };
+    if (!reduced) {
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: onScroll });
+        onScroll();
+      });
+    } else {
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  }
+</script>
+
+<style>
+  .wwd { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .w-stage { grid-column: 6 / -1; grid-row: 1; position: sticky; top: 100px; height: calc(100vh - 140px); max-height: 720px; display: flex; flex-direction: column; }
+  .w-frame { position: relative; flex: 1; min-height: 0; background: var(--ivory); }
+  .w-layer { position: absolute; inset: 0; opacity: 0; transform: scale(.97); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+  .w-layer.on { opacity: 1; transform: none; }
+  .w-fb { position: absolute; inset: 0; display: grid; place-items: center; color: var(--forest); }
+  .w-caption { position: absolute; left: 20px; top: 16px; margin: 0; color: var(--charcoal); font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+  .w-caption .label { color: var(--accent-ink); }
+
+  /* progress bar drawn as the brand's grade line: each capability steps up */
+  .w-steps-bar { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; height: 46px; }
+  .w-steps-bar li { position: relative; height: calc(16px + var(--i) * 8px); border-top: 3px solid #3F6352; transition: border-color .35s; }
+  .w-steps-bar li + li { border-left: 3px solid #3F6352; }
+  .w-steps-bar li.on { border-color: var(--orange); }
+  .w-steps-bar span { position: absolute; left: 10px; top: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9FB3A6; transition: color .35s; }
+  .w-steps-bar li.on span { color: var(--ivory); }
+
+  .w-list { grid-column: 1 / span 5; grid-row: 1; list-style: none; margin: 0; padding: 0 0 14vh; }
+  .w-item { min-height: 72vh; padding: 28px 0; border-top: 1px solid #3F6352; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; opacity: .4; transition: opacity .45s var(--ease); }
+  .w-item:first-child { min-height: 60vh; }
+  .w-item.on { opacity: 1; }
+  .w-num { font: 800 56px/1 var(--display); color: #3F6352; transition: color .35s; }
+  .w-item.on .w-num { color: var(--orange); }
+  .w-name { font: 800 clamp(40px, 4.6vw, 68px)/1 var(--display); letter-spacing: -.03em; margin: 0; text-transform: uppercase; }
+  .w-text { font-size: 20px; line-height: 1.5; color: #DCE3D3; max-width: 30em; margin: 0; }
+  .w-services { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .w-services li { padding: 6px 12px; border: 1px solid #5C7C6C; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .w-more { font-weight: 600; margin-top: 4px; }
+
+  @media (max-width: 860px) {
+    .wwd { display: block; }
+    .w-stage { top: 84px; height: 38vh; max-height: none; z-index: 1; background: var(--forest); padding-bottom: 6px; }
+    .w-stage::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 28px; background: linear-gradient(var(--forest), transparent); pointer-events: none; }
+    .w-steps-bar { height: 42px; margin-top: 8px; }
+    .w-steps-bar li { height: calc(24px + var(--i) * 5px); }
+    .w-steps-bar span { font-size: 10px; left: 6px; letter-spacing: .02em; }
+    .w-list { padding-bottom: 0; }
+    .w-item, .w-item:first-child { min-height: 56vh; }
+    .w-item:last-child { min-height: 40vh; }
+    .w-text { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .w-layer, .w-item { transition: none; } }
+</style>

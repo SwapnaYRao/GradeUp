@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; }
+const { title, description = 'Grade UP is a customer experience, design and marketing studio in Windermere, helping Cumbrian businesses, charities and organisations see themselves the way their customers do, and improve.' } = Astro.props;
+const fullTitle = title ? `${title} | Grade UP` : 'Grade UP | Customer Experience, Design & Marketing Studio in Cumbria';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description,
+  url: site.url,
+  email: site.email,
+  areaServed: ['Cumbria', 'Lake District', 'South Lakeland', 'United Kingdom'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Windermere', addressRegion: 'Cumbria', addressCountry: 'GB' },
+  founder: { '@type': 'Person', name: site.founder },
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#F6F1E7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('gu-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('gu-intro');sessionStorage.setItem('gu-intro','1');}}catch(e){}})(document.documentElement);</script>
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span class="loader-word">GRADE<sup>UP</sup></span>
+      <svg class="loader-line" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 16 H96 V4 H200" /></svg>
+    </div>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+  <script>
+    // Header border once scrolled
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    btn?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('open') ?? false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+    });
+
+    // Reveal on scroll; everything is visible at once when motion is reduced
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll('.reveal, .draw');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      items.forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

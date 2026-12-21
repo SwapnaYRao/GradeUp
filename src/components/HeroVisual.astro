@@ -1,0 +1,44 @@
+---
+// An annotated phone screen: the Grade UP POV in miniature. Pure HTML/CSS/SVG, no images.
+---
+<div class="hv" aria-hidden="true">
+  <div class="hv-blocks"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+  <div class="hv-phone">
+    <div class="hv-bar"><span></span><span></span></div>
+    <div class="hv-img"><span>Lake view room</span></div>
+    <div class="hv-l w70"></div><div class="hv-l w90"></div><div class="hv-l w50"></div>
+    <div class="hv-l w80"></div><div class="hv-l w60"></div>
+    <div class="hv-cta">Call to book</div>
+  </div>
+  <svg class="hv-ink" viewBox="0 0 420 600" preserveAspectRatio="none">
+    <path class="circle" d="M44 442 C 30 414, 150 404, 240 410 C 300 416, 306 452, 250 466 C 180 484, 60 478, 50 452" />
+    <path class="arrow" d="M150 520 C 136 504, 132 490, 138 474" />
+    <path class="arrow" d="M130 482 L 138 472 L 146 482" />
+  </svg>
+  <p class="note hv-n1">"can't I just book online?"</p>
+  <span class="mark sm hv-m">1</span>
+  <p class="hv-n2"><span class="label">Grade UP POV</span><br />Add online booking. Keep the phone for questions.</p>
+</div>
+<style>
+  .hv { position: relative; width: 100%; max-width: 460px; aspect-ratio: 420 / 600; margin-left: auto; }
+  .hv-blocks { position: absolute; right: 0; top: 0; display: flex; align-items: flex-end; gap: 10px; height: 86%; }
+  .hv-blocks span { width: 64px; display: block; }
+  .b1 { height: 28%; background: var(--sage); } .b2 { height: 52%; background: var(--forest); } .b3 { height: 82%; background: var(--orange); }
+  .hv-phone { position: absolute; left: 6%; top: 4%; width: 58%; height: 76%; background: var(--paper); border: 2px solid var(--charcoal); border-radius: 26px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .hv-bar { display: flex; justify-content: space-between; } .hv-bar span { width: 34%; height: 8px; background: var(--charcoal); } .hv-bar span + span { width: 14%; }
+  .hv-img { flex: 0 0 34%; background: var(--sage); display: flex; align-items: flex-end; padding: 10px; } .hv-img span { font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--forest); }
+  .hv-l { height: 7px; background: var(--line); } .w50 { width: 50%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
+  .hv-cta { margin-top: auto; height: 38px; border: 1.5px dashed var(--muted); color: var(--muted); font: 600 13px/35px var(--sans); text-align: center; }
+  .hv-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hv-ink path { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .hv-n1 { position: absolute; left: 4%; top: 88%; width: 80%; margin: 0; }
+  .hv-m { position: absolute; left: 1%; top: 70%; }
+  .hv-n2 { position: absolute; right: 0; top: 4%; width: 36%; background: var(--charcoal); color: var(--ivory); padding: 14px; font-size: 14px; line-height: 1.4; margin: 0; }
+  .hv-n2 .label { color: #FF9466; font-size: 10px; }
+  @media (max-width: 860px) { .hv { max-width: 380px; margin: 24px auto 0; } }
+  .js .hv-ink path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: hvdraw 1.4s .6s var(--ease) forwards; }
+  .js .hv-n1, .js .hv-n2, .js .hv-m { opacity: 0; animation: hvfade .6s 1.6s forwards; }
+  @keyframes hvdraw { to { stroke-dashoffset: 0; } }
+  @keyframes hvfade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .js .hv-ink path { stroke-dashoffset: 0; } .js .hv-n1, .js .hv-n2, .js .hv-m { opacity: 1; } }
+</style>

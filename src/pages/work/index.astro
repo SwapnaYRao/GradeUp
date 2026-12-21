@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import GradeLine from '../../components/GradeLine.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['Charities & community', 'Website redesign', 'Customer journeys', 'Brand & digital design', 'Marketing & communication'];
+---
+<Base title="Work" description="Grade UP's portfolio: charity and community pilots, customer journey concepts, website, brand and marketing work. Every entry is clearly labelled.">
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="label reveal">Work</p>
+      <h1 class="d-xl reveal">Work in <span class="serif">progress,</span> honestly labelled.</h1>
+      <p class="lead reveal">Grade UP is a new studio, so this page is growing. Every entry says exactly what it is: a client project, a concept we made to show our thinking, or an open slot we'd like to fill with you.</p>
+      <GradeLine step={70} />
+      <div class="filters reveal" role="group" aria-label="Filter work by category">
+        <button class="chip" aria-pressed="true" data-filter="all">All</button>
+        {categories.map((c) => <button class="chip" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="work-grid">{entries.map((e) => <WorkCard entry={e} />)}</div>
+      <p class="empty muted" hidden>Nothing here yet. <a class="link" href="/contact/?help=skill-swap">Could it be your project?</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const cards = document.querySelectorAll<HTMLElement>('.wc');
+  const empty = document.querySelector<HTMLElement>('.empty');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    const f = chip.dataset.filter;
+    let shown = 0;
+    cards.forEach((card) => { const show = f === 'all' || card.dataset.cat === f; card.hidden = !show; if (show) { shown++; card.classList.add('in'); } });
+    if (empty) empty.hidden = shown > 0;
+  }));
+</script>
+<style>
+  .page-hero { padding-bottom: 48px; }
+  .page-hero .d-xl { margin: 16px 0 28px; max-width: 12em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chip { font: 600 14px/1 var(--sans); padding: 12px 16px; border-radius: 999px; border: 1.5px solid var(--charcoal); background: transparent; color: var(--charcoal); cursor: pointer; transition: background-color .2s; }
+  .chip[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); }
+  .chip:hover { background: var(--orange-soft); }
+  .chip[aria-pressed="true"]:hover { background: var(--charcoal); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px var(--gutter); }
+  .work-grid :global(.wc:nth-child(3n+2)) { margin-top: 64px; }
+  @media (max-width: 1000px) { .work-grid { grid-template-columns: repeat(2, 1fr); } .work-grid :global(.wc:nth-child(n)) { margin-top: 0; } }
+  @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
+</style>

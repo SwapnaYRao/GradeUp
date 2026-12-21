@@ -1,0 +1,11 @@
+---
+interface Props { name: 'Discover' | 'Experience' | 'Design' | 'Immersive Digital' | 'Growth'; size?: number; }
+const { name, size = 40 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+  {name === 'Discover' && (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.2 15.2L21 21" /><path d="M10.5 7.5v6M7.5 10.5h6" /></>)}
+  {name === 'Experience' && (<><rect x="3" y="3" width="18" height="18" /><path d="M6.5 12c1.6-2.6 3.4-3.8 5.5-3.8s3.9 1.2 5.5 3.8c-1.6 2.6-3.4 3.8-5.5 3.8S8.1 14.6 6.5 12z" /><circle cx="12" cy="12" r="1.6" /></>)}
+  {name === 'Design' && (<><path d="M3 21V3h18v18z" /><path d="M3 15h7V9h11" /></>)}
+  {name === 'Immersive Digital' && (<><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z" /><path d="M3.5 7.25L12 12l8.5-4.75" /><path d="M12 12v9.5" /></>)}
+  {name === 'Growth' && (<><path d="M4 20v-5h4v5" /><path d="M10 20v-9h4v9" /><path d="M16 20V5h4v15" /><path d="M2 20.5h20" /></>)}
+</svg>

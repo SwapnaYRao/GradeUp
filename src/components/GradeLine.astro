@@ -1,0 +1,9 @@
+---
+// The Grade UP grade line: a rule that steps up once, at `step` (0 to 100, percent of the width).
+interface Props { step?: number; rise?: number; class?: string; }
+const { step = 70, rise = 12, class: cls = '' } = Astro.props;
+const x = step * 10;
+---
+<svg class={`gradeline draw ${cls}`} viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={`M0 ${20} H${x} V${20 - rise} H1000`} />
+</svg>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import GradeLine from '../components/GradeLine.astro';
+import { site } from '../data/site';
+const options = [
+  ['pov', 'A free Grade UP POV'],
+  ['experience', 'Customer experience or booking journey'],
+  ['design', 'Website, brand or design'],
+  ['growth', 'Marketing, social media or Google visibility'],
+  ['skill-swap', 'A Skill Swap'],
+  ['not-sure', "Not sure yet, let's chat"],
+];
+---
+<Base title="Contact" description="Start a conversation with Grade UP, a customer experience, design and marketing studio in Windermere. Ask for a free POV or propose a Skill Swap.">
+  <section class="section page-hero">
+    <div class="wrap grid">
+      <div class="c-copy">
+        <p class="label reveal">Contact</p>
+        <h1 class="d-xl reveal">Let's <span class="serif">talk.</span></h1>
+        <p class="lead reveal">Tell us a little about your business and what's on your mind. No sales scripts, just a conversation, over coffee if you're nearby.</p>
+        <div id="pov" class="pov-box reveal">
+          <p class="label">Want a free POV?</p>
+          <p>Choose "A free Grade UP POV" and tell us your website or business name. We'll look at it the way a customer would and send you a short, visual point of view.</p>
+        </div>
+        <p class="reveal muted">Or email <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <form class="c-form reveal" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /></div>
+        <div class="f"><label for="business">Business or organisation</label><input id="business" name="business" autocomplete="organization" /></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="f"><label for="help">What can we help with?</label>
+          <select id="help" name="help">{options.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </div>
+        <div class="f"><label for="message">Message</label><textarea id="message" name="message" rows="6" placeholder="A few lines about your business, your customers and what you'd like to improve."></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message <span class="arr" aria-hidden="true">↗</span></button>
+        <p class="small muted">We'll only use your details to reply. See our <a href="/privacy/">privacy note</a>.</p>
+      </form>
+    </div>
+    <div class="wrap" style="margin-top:72px"><GradeLine step={50} /></div>
+  </section>
+</Base>
+<script>
+  // Pre-select the topic from links like /contact/?help=skill-swap or /contact/#pov
+  const help = new URLSearchParams(location.search).get('help') ?? (location.hash === '#pov' ? 'pov' : null);
+  const select = document.getElementById('help') as HTMLSelectElement | null;
+  if (help && select && [...select.options].some((o) => o.value === help)) select.value = help;
+</script>
+<style>
+  .c-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .c-form { grid-column: 7 / span 6; background: var(--paper); border: 1px solid var(--line); padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 20px; }
+  .pov-box { background: var(--sage); padding: 24px; }
+  .pov-box p:last-child { margin: 0; }
+  .f { display: flex; flex-direction: column; gap: 8px; }
+  .f label { font-weight: 600; font-size: 15px; }
+  .f input, .f select, .f textarea { font: 400 17px/1.4 var(--sans); padding: 14px 16px; border: 1.5px solid var(--charcoal); border-radius: 4px; background: var(--ivory); color: var(--charcoal); width: 100%; transition: box-shadow .2s; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; box-shadow: 0 0 0 3px var(--orange-soft), 0 0 0 5px var(--orange); }
+  .c-form .btn { align-self: flex-start; }
+  .small { font-size: 14px; margin: 0; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 860px) { .c-copy, .c-form { grid-column: 1 / -1; } .c-form { margin-top: 24px; } }
+</style>

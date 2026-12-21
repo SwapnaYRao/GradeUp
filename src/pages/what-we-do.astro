@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GradeLine from '../components/GradeLine.astro';
+import PillarIcon from '../components/PillarIcon.astro';
+import { pillars } from '../data/content';
+---
+<Base title="What we do" description="Discover, Experience, Design and Growth: how Grade UP helps Cumbrian businesses and charities understand their customers, improve every touchpoint, design better brands and websites, and grow.">
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="label reveal">What we do</p>
+      <h1 class="d-xl reveal">We see the bigger picture. <span class="serif">Then we make it better.</span></h1>
+      <p class="lead reveal">We start by discovering what makes your business tick and where the opportunities lie. We rethink the experiences you create, design solutions that bring your ideas to life, and help you grow through meaningful connections with your customers. One connected approach, four ways to move your business forward.</p>
+      <nav class="jump reveal" aria-label="Capabilities">
+        {pillars.map((p) => <a href={`#${p.slug}`} class="btn"><PillarIcon name={p.name} size={20} /> {p.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {pillars.map((p, i) => (
+    <section id={p.slug} class:list={['section', { 'on-sage': i % 2 === 1 }]}>
+      <div class="wrap">
+        <SectionHead label={`0${i + 1} / ${p.name}`} step={30 + i * 25}>
+          <h2 class="d-l">{p.question}</h2>
+        </SectionHead>
+        <div class="wwd-scene scene reveal" data-scene={p.scene} data-ext-value={p.scene === 'climb' ? '1' : undefined} aria-hidden="true">
+          <div class="fallback"><PillarIcon name={p.name} size={120} /></div>
+        </div>
+        <div class="grid pillar-body">
+          <div class="pb-left reveal">
+            <p class="lead">{p.promise}</p>
+            <div class="example">
+              <p class="label">For example</p>
+              <p>{p.example}</p>
+            </div>
+            <p class="label" style="margin-top:32px">What changes</p>
+            <ul class="ticks">{p.outcomes.map((o) => <li>{o}</li>)}</ul>
+          </div>
+          <div class="pb-right reveal">
+            <p class="label">Services</p>
+            <ol class="services">{p.services.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section on-forest">
+    <div class="wrap grid">
+      <div class="nsw">
+        <p class="label reveal">Not sure where to start?</p>
+        <h2 class="d-l reveal">Start with a free <span class="serif">POV.</span></h2>
+        <GradeLine step={60} />
+        <p class="lead reveal" style="margin-top:28px">Tell us your business and we'll look at it the way a customer does. You'll get a short, visual point of view on one real opportunity, with no obligation.</p>
+        <div class="btns reveal"><a class="btn btn-primary" href="/contact/#pov">Ask for a free POV <span class="arr" aria-hidden="true">↗</span></a><a class="btn" href="/approach/#pov">What's in a POV</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>import '../scripts/three/boot';</script>
+
+<style>
+  .wwd-scene { margin: 8px 0 56px; height: clamp(300px, 40vw, 560px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .wwd-scene > .fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--forest); }
+  .page-hero { padding-bottom: calc(var(--section) * .5); }
+  .page-hero .d-xl { margin: 16px 0 28px; max-width: 11em; }
+  .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .jump .btn { min-height: 46px; }
+  .pb-left { grid-column: 1 / span 6; }
+  .pb-right { grid-column: 8 / span 5; }
+  .example { margin-top: 28px; padding: 24px; background: var(--paper); border-left: 0; border: 1px solid var(--line); }
+  .on-sage .example { background: var(--ivory); }
+  .services { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; }
+  .services li { counter-increment: s; display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); font-weight: 600; font-size: 18px; }
+  .services li::before { content: counter(s, decimal-leading-zero); font: 600 12px/2.2 var(--sans); letter-spacing: .12em; color: var(--accent-ink); }
+  .nsw { grid-column: 1 / span 9; display: flex; flex-direction: column; gap: 20px; }
+  @media (max-width: 860px) { .pb-left, .pb-right, .nsw { grid-column: 1 / -1; } .pb-right { margin-top: 32px; } }
+</style>

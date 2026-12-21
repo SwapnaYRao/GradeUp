@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { povSections } from '../data/content';
+import Climb3D from '../components/Climb3D.astro';
+---
+<Base title="Our approach" description="The Climb, Grade UP's five-step method, and the Grade UP POV: a free, visual point of view on one real opportunity in your customer experience.">
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="label reveal">Our approach</p>
+      <h1 class="d-xl reveal">We look before we <span class="serif">leap.</span></h1>
+      <p class="lead reveal">Good design starts with noticing. We look at your business the way your customers do, from the first search on a phone to the email after they leave, then work on what will make the biggest difference.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="01 / The Climb" step={86}>
+        <h2 class="d-l">Five steps, each ending in something <span class="serif">you can see.</span></h2>
+      </SectionHead>
+      <Climb3D detailed />
+    </div>
+  </section>
+
+  <section id="pov" class="section on-sage">
+    <div class="wrap">
+      <SectionHead label="02 / The Grade UP POV" step={46}>
+        <h2 class="d-l">A better business <span class="serif">point of view.</span></h2>
+      </SectionHead>
+      <div class="grid">
+        <div class="pov-intro reveal">
+          <p class="lead">Instead of a sales pitch, we send something useful. A POV is a short, visual look at one real opportunity in your customer experience, made by studying what any customer can see.</p>
+          <p>It's free. It's constructive, never a list of criticisms. And it always starts with something you already do well.</p>
+          <a class="btn btn-ink" href="/contact/#pov">Ask for a free POV</a>
+        </div>
+        <ol class="pov-list">
+          {povSections.map((s, i) => (
+            <li class="reveal"><span class="mark sm">{i + 1}</span><div><p class="h3">{s.name}</p><p class="muted">{s.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="03 / Working together" step={30}>
+        <h2 class="d-l">What a project <span class="serif">feels</span> like.</h2>
+      </SectionHead>
+      <div class="principles">
+        <div class="reveal"><p class="h3">A conversation first</p><p class="muted">A relaxed chat, in person around South Lakeland or on a call, about your business and your customers.</p></div>
+        <div class="reveal"><p class="h3">One page, agreed</p><p class="muted">What we'll do, what you'll get, when, and what it costs or what we're swapping. No surprises.</p></div>
+        <div class="reveal"><p class="h3">Plain English</p><p class="muted">No jargon, no hundred-page reports. Pictures, short notes and clear next steps.</p></div>
+        <div class="reveal"><p class="h3">Built to last</p><p class="muted">Modern, fast, accessible tools you can keep running without us.</p></div>
+        <div class="reveal"><p class="h3">Measured honestly</p><p class="muted">We note where things stand before we start, then show you what changed.</p></div>
+        <div class="reveal"><p class="h3">Local and personal</p><p class="muted">You work with the founder directly, from first chat to launch.</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero .d-xl { margin: 16px 0 28px; }
+  .pov-intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .pov-list { grid-column: 7 / span 6; list-style: none; padding: 0; margin: 0; }
+  .pov-list li { display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid rgba(27,27,25,.2); }
+  .pov-list .h3 { margin-bottom: 4px; }
+  .pov-list p { margin: 0; }
+  @media (max-width: 860px) { .pov-intro, .pov-list { grid-column: 1 / -1; } }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--gutter); }
+  .principles > div { border-top: 2.5px solid var(--charcoal); padding-top: 18px; }
+  .principles .h3 { margin-bottom: 8px; }
+  @media (max-width: 860px) { .principles { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,111 @@
+---
+// The Climb as a scroll-driven 3D sequence: the steps scroll past while the model
+// (scattered blocks → focus → grid → lifted tiles → stair) stays in view and morphs.
+import { climb } from '../data/content';
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+---
+<div class:list={['climb3d', { detailed }]} data-climb>
+  <div class="c3-stage">
+    <div class="c3-scene scene" data-scene="climb" aria-hidden="true">
+      <div class="fallback c3-fallback">
+        {climb.map((_, i) => <span style={`--i:${i}`}></span>)}
+      </div>
+    </div>
+    <ol class="c3-dots" aria-hidden="true">
+      {climb.map((s, i) => <li class:list={[{ on: i === 0 }]} data-dot={i}>{s.name}</li>)}
+    </ol>
+  </div>
+  <ol class="c3-steps">
+    {climb.map((s, i) => (
+      <li class:list={['c3-step', { on: i === 0 }]} data-step={i}>
+        <span class="c3-num">0{i + 1}</span>
+        <h3 class={detailed ? 'h1' : 'h2'}>{s.name}</h3>
+        <p class={detailed ? 'lead' : 'muted'}>{s.what}</p>
+        <p class="c3-get"><span class="label">You get</span> {s.get}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { setExt } from '../scripts/three/ext';
+  import '../scripts/three/boot';
+
+  const root = document.querySelector<HTMLElement>('[data-climb]');
+  if (root) {
+    const steps = [...root.querySelectorAll<HTMLElement>('.c3-step')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let value = reduced ? 4 : 0;
+    let active = -1;
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      steps.forEach((s, k) => s.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
+    };
+    setExt('climb', () => value);
+
+    if (reduced) {
+      setActive(4);
+      steps.forEach((s) => s.classList.add('on'));
+    } else {
+      // GSAP ScrollTrigger maps the scroll through the step list to 0–4.
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+      gsap.registerPlugin(ScrollTrigger);
+      const list = root.querySelector('.c3-steps')!;
+      ScrollTrigger.create({
+        trigger: list,
+        start: 'top 60%',
+        endTrigger: steps[steps.length - 1],
+        end: 'top 50%',
+        scrub: true,
+        onUpdate: (st) => {
+          value = st.progress * 4;
+          setActive(Math.min(4, Math.round(value)));
+        },
+      });
+      });
+      setActive(0);
+    }
+  }
+</script>
+
+<style>
+  .climb3d { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .c3-stage { grid-column: 6 / -1; grid-row: 1; position: sticky; top: calc(var(--header-h, 76px) + 24px); height: calc(100vh - var(--header-h, 76px) - 64px); max-height: 720px; display: flex; flex-direction: column; }
+  .c3-scene { flex: 1; min-height: 0; background: var(--paper); border: 1px solid var(--line); }
+  .c3-steps { grid-column: 1 / span 5; grid-row: 1; list-style: none; margin: 0; padding: 0 0 20vh; }
+  .c3-step { min-height: 62vh; padding: 28px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; opacity: .38; transition: opacity .45s var(--ease); }
+  .c3-step:first-child { min-height: 52vh; }
+  .c3-step.on { opacity: 1; }
+  .c3-num { font: 800 56px/1 var(--display); color: var(--line); transition: color .35s; }
+  .c3-step.on .c3-num { color: var(--orange); }
+  .c3-get { font-weight: 600; margin-top: 4px; }
+  .c3-get .label { margin-right: 8px; }
+  .c3-dots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .c3-dots li { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-top: 8px; border-top: 3px solid var(--line); color: var(--muted, #5b5b55); transition: border-color .3s, color .3s; }
+  .c3-dots li.on { border-color: var(--orange); color: var(--charcoal); }
+
+  /* Fallback (no WebGL): a simple 2D stair */
+  .c3-fallback { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 12%; }
+  .c3-fallback span { width: 14%; height: calc(15% + var(--i) * 17%); background: var(--sage); }
+  .c3-fallback span:last-child { background: var(--orange); }
+
+  @media (max-width: 860px) {
+    .climb3d { display: block; }
+    .c3-stage { top: calc(var(--header-h, 64px) + 8px); height: 40vh; max-height: none; z-index: 1; background: var(--ivory); padding-bottom: 8px; }
+    .c3-stage::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 28px; background: linear-gradient(var(--ivory), transparent); pointer-events: none; }
+    .c3-dots li { font-size: 10px; letter-spacing: .02em; }
+    .c3-steps { padding-bottom: 0; }
+    .c3-step, .c3-step:first-child { min-height: 46vh; }
+    .c3-step:last-child { min-height: 36vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .climb3d { display: block; }
+    .c3-stage { position: relative; top: 0; height: clamp(320px, 42vw, 520px); }
+    .c3-step, .c3-step:first-child { min-height: 0; opacity: 1; }
+    .c3-steps { padding-bottom: 0; margin-top: 24px; }
+  }
+</style>

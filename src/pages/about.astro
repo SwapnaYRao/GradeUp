@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+---
+<Base title="About" description="Grade UP was founded by Swapna, a UX, service design and customer experience specialist with ten years in London tech and an architecture background, now rooted in South Lakeland.">
+  <section class="section page-hero">
+    <div class="wrap grid">
+      <div class="ah-copy">
+        <p class="label reveal">About</p>
+        <h1 class="d-xl reveal">London know-how. <span class="serif">Cumbrian</span> roots.</h1>
+      </div>
+      <div class="ah-photo reveal">
+        <div class="photo-slot"><span class="label">Founder photo</span><span class="note">coming soon, taken locally</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid">
+      <div class="story prose reveal">
+        <p class="lead">Hello, I'm Swapna. I started Grade UP to bring the kind of thinking big organisations pay for to the independent businesses, charities and organisations that make Cumbria special.</p>
+        <p>For around ten years I worked in London tech as a UX and service designer, shaping digital products and customer experiences with technology, business and design teams. I've mapped customer journeys, run user research, redesigned services, managed projects and worked with emerging technology, including AI. Before all of that, I trained in architecture, which taught me to notice how people move through a place, find their way and feel when they arrive.</p>
+        <p>Then life changed shape. After time focused on our young family, we've put down roots in South Lakeland, and I'm returning to work on my own terms, as a local, starting fresh.</p>
+        <p>What I see around me is wonderful: businesses with real warmth, places people travel across the world to visit, charities doing work that matters. What I also see is that their websites, bookings and communication don't always show that. Grade UP exists to close that gap.</p>
+        <h2>What I believe</h2>
+        <ul>
+          <li><strong>Better experiences create better businesses.</strong> Marketing works best when the experience behind it is good.</li>
+          <li><strong>Small businesses deserve world-class thinking.</strong> Cumbria can compete with anywhere, and its independents shouldn't need a big-city budget to do it.</li>
+          <li><strong>Communities grow together.</strong> That's why Grade UP starts with Skill Swaps, free POVs and celebrating local businesses.</li>
+          <li><strong>New technology should make life simpler.</strong> I use modern, AI-assisted tools to work faster and keep costs down, never to replace the human bit.</li>
+        </ul>
+      </div>
+      <aside class="facts-col reveal">
+        <p class="label">In short</p>
+        <ul class="ticks">
+          <li>10 years in UX, UI and service design</li>
+          <li>Customer experience strategy and research</li>
+          <li>Digital product and project management</li>
+          <li>Digital transformation and emerging tech, including AI</li>
+          <li>Trained in architecture and design</li>
+          <li>Based in Windermere, working across Cumbria and the UK</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section on-forest">
+    <div class="wrap">
+      <SectionHead label="The community promise" step={62}>
+        <h2 class="d-l">World-class experience thinking, <span class="serif">rooted in Cumbria.</span></h2>
+      </SectionHead>
+      <div class="promise">
+        <div class="reveal"><p class="h3">Free POVs</p><p>Useful ideas for local businesses, whether or not they hire us.</p></div>
+        <div class="reveal"><p class="h3">Skill Swaps</p><p>Our first projects are paid in kind: coffee, skills, introductions, stories.</p></div>
+        <div class="reveal"><p class="h3">Local spotlights</p><p>We celebrate the people and places that make the Lakes what they are.</p></div>
+        <div class="reveal"><p class="h3">Open meet-ups</p><p>Informal website and customer experience clinics, coming in 2027.</p></div>
+      </div>
+      <div class="btns reveal" style="margin-top:56px"><a class="btn btn-primary" href="/contact/">Let's talk <span class="arr" aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ah-copy { grid-column: 1 / span 7; align-self: end; }
+  .ah-copy .d-xl { margin-top: 16px; }
+  .ah-photo { grid-column: 9 / span 4; }
+  .photo-slot { aspect-ratio: 4 / 5; background: var(--sage); display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 24px; position: relative; }
+  .photo-slot::before { content: ""; position: absolute; left: -20px; bottom: -20px; width: 45%; height: 30%; background: var(--orange); z-index: -1; }
+  .story { grid-column: 1 / span 7; }
+  .facts-col { grid-column: 9 / span 4; align-self: start; position: sticky; top: 100px; }
+  .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .promise > div { border-top: 2.5px solid var(--ivory); padding-top: 16px; }
+  .promise .h3 { margin-bottom: 8px; }
+  .promise p:last-child { color: #C9D3C2; }
+  @media (max-width: 860px) { .ah-copy, .ah-photo, .story, .facts-col { grid-column: 1 / -1; } .facts-col { position: static; } .promise { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .promise { grid-template-columns: 1fr; } }
+</style>

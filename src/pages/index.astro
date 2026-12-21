@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import GradeLine from '../components/GradeLine.astro';
+import SectionHead from '../components/SectionHead.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import { swaps } from '../data/content';
+import WhatWeDo from '../components/WhatWeDo.astro';
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="hero-copy">
+        <p class="label reveal">Customer Experience · Design · Immersive Digital · Marketing · Windermere</p>
+        <h1 class="d-xl hero-h reveal">Let your brand reflect the beautiful Cumbrian hospitality <span class="serif">you give.</span></h1>
+        <p class="lead reveal">Grade UP helps Lake District businesses, charities and organisations see themselves the way their customers do, then fixes what gets in the way: websites, booking journeys, brand and marketing.</p>
+        <div class="btns reveal">
+          <a class="btn btn-primary" href="/contact/">Let's talk <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/what-we-do/">See what we do</a>
+        </div>
+      </div>
+      <div class="hero-art scene" data-scene="hero"><div class="fallback"><HeroVisual /></div></div>
+    </div>
+    <div class="wrap"><GradeLine step={64} /></div>
+  </section>
+
+  <!-- THE GAP -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="01 / The gap" step={58}>
+        <h2 class="d-l">Good businesses lose customers in <span class="serif">small</span> moments.</h2>
+      </SectionHead>
+      <div class="gap-grid">
+        <article class="gap reveal"><p class="h3">Beautiful rooms.<span class="mark">1</span></p><p class="muted">A booking journey that sends guests back to the big booking sites.</p></article>
+        <article class="gap reveal"><p class="h3">Brilliant food.<span class="mark">2</span></p><p class="muted">A café visitors can't find on their phone when they're hungry and nearby.</p></article>
+        <article class="gap reveal"><p class="h3">Meaningful work.<span class="mark">3</span></p><p class="muted">A charity website that hides its impact three clicks deep.</p></article>
+        <article class="gap reveal"><p class="h3">Lovely cottages.<span class="mark">4</span></p><p class="muted">Guest emails that answer the same five questions, every week, by hand.</p></article>
+      </div>
+      <p class="lead reveal" style="margin-top:56px">Marketing is not just posting on Instagram. A business can look lovely online and still lose people at the booking form, the enquiry email or the front door. <strong>We look at the whole picture</strong>, then help you fix the parts that matter most.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO: four connected capabilities as one story -->
+  <section class="section on-forest" id="what-we-do">
+    <div class="wrap">
+      <SectionHead label="02 / What we do" step={40}>
+        <h2 class="d-l">We see the bigger picture. <span class="serif">Then we make it better.</span></h2>
+      </SectionHead>
+      <p class="lead reveal wwd-intro">We start by discovering what makes your business tick and where the opportunities lie. We rethink the experiences you create, design solutions that bring your ideas to life, and help you grow through meaningful connections with your customers.</p>
+      <WhatWeDo />
+      <div class="wwd-close reveal">
+        <p class="wwd-statement">One connected approach. <span class="serif">Four ways to move your business forward.</span></p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/">Let's talk <span class="arr" aria-hidden="true">↗</span></a><a class="btn" href="/what-we-do/">See what we do</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POV -->
+  <section class="section on-sage">
+    <div class="wrap grid">
+      <div class="pov-copy">
+        <p class="label reveal">03 / The Grade UP POV</p>
+        <h2 class="d-l reveal">We show you <span class="serif">before</span> we sell you anything.</h2>
+        <p class="lead reveal">A POV is our point of view on your business: a short, visual look at one real opportunity in your customer experience, with a clear idea of what to do about it. It's free, it's yours to keep, and it's useful even if you never hire us.</p>
+        <div class="btns reveal"><a class="btn btn-ink" href="/contact/#pov">Ask for a free POV</a><a class="btn" href="/approach/#pov">What's in a POV</a></div>
+      </div>
+      <div class="pov-art reveal" aria-hidden="true">
+        <div class="pov-page">
+          <p class="label">A Grade UP POV · Example</p>
+          <p class="pov-title">What we noticed<span class="mark sm">1</span></p>
+          <div class="pov-shot"><span></span><span></span><span class="w"></span><em>Book now</em></div>
+          <p class="note">the button guests need is the one they can't see</p>
+          <div class="pov-foot"><span>Through your customer's eyes</span><span>The opportunity</span><span>What we'd do</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILL SWAP -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="04 / Starting out together" step={50}>
+        <h2 class="d-l">Skill Swap: <span class="serif">good work,</span> paid in kind.</h2>
+      </SectionHead>
+      <div class="grid">
+        <div class="swap-intro reveal">
+          <p class="lead">Grade UP is new, local and growing with the community around it. For our first projects we'd rather swap than invoice: our expertise for something you're brilliant at.</p>
+          <p class="muted">Every swap is agreed on one simple page, so everyone knows what they're giving and getting. Paid packages are coming once we have a few stories to share.</p>
+          <a class="btn btn-primary" href="/contact/?help=skill-swap">Propose a swap <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="swaps">
+          {swaps.map((s) => (
+            <li class="reveal"><span class="swap-we">{s.we}</span><span class="swap-x" aria-hidden="true">⇄</span><span class="swap-you">{s.you}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section on-charcoal founder">
+    <div class="wrap grid">
+      <div class="founder-mark reveal" aria-hidden="true"><span>S</span></div>
+      <div class="founder-copy">
+        <p class="label reveal">05 / Who you'll work with</p>
+        <blockquote class="reveal"><p class="founder-q">“I spent ten years designing experiences for big organisations in London. Now my family has put down roots here, and I want Cumbria's independents to have the same thinking, without the big-agency price tag.”</p></blockquote>
+        <p class="reveal">Swapna, founder · UX, service design and customer experience · trained in architecture</p>
+        <a class="link reveal" href="/about/">Read the story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta">
+    <div class="wrap">
+      <h2 class="d-xl reveal">Let's make your business <span class="serif">easier</span> to choose.</h2>
+      <GradeLine step={55} />
+      <div class="cta-row reveal">
+        <p class="lead">Tell us a little about your business. We'll reply within two working days, usually with a question or two and an idea.</p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/">Let's talk <span class="arr" aria-hidden="true">↗</span></a><a class="btn" href="/work/">See our work</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>import '../scripts/three/boot';</script>
+
+<style>
+  .hero { padding: clamp(40px, 7vw, 96px) 0 0; }
+  .hero-copy { grid-column: 1 / span 6; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 28px; justify-content: center; padding-bottom: 40px; }
+  .hero-art { grid-column: 7 / span 6; align-self: stretch; min-height: clamp(420px, 48vw, 720px); margin-right: calc(var(--margin) * -1); }
+  .hero-art > :global(.gu3d-canvas) { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 93%, transparent 100%), linear-gradient(to top, transparent 0, #000 12%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 93%, transparent 100%), linear-gradient(to top, transparent 0, #000 12%); mask-composite: intersect; }
+  .hero-art .fallback { height: 100%; display: flex; align-items: flex-end; padding-right: var(--margin); }
+  .hero .gradeline { margin-top: -2px; }
+  .hero-h { font-size: clamp(44px, 5.9vw, 100px); }
+  @media (max-width: 860px) { .hero-copy, .hero-art { grid-column: 1 / -1; } .hero-art { min-height: 92vw; margin: 0 calc(var(--margin) * -1); } }
+
+  .gap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .gap { border-top: 2.5px solid var(--charcoal); padding-top: 20px; }
+  .gap .h3 { margin-bottom: 10px; }
+  @media (max-width: 1000px) { .gap-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .gap-grid { grid-template-columns: 1fr; } }
+
+  .wwd-intro { max-width: 40em; margin: 8px 0 56px; color: #DCE3D3; }
+  .wwd-close { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; padding-top: 40px; border-top: 1px solid #3F6352; }
+  .wwd-statement { font: 800 clamp(28px, 3.2vw, 44px)/1.1 var(--display); letter-spacing: -.02em; margin: 0; max-width: 18em; }
+  .wwd-statement .serif { font-weight: 400; color: #FF9466; }
+
+
+  .pov-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .pov-art { grid-column: 8 / span 5; }
+  .pov-page { background: var(--paper); border: 1px solid var(--line); padding: 28px; transform: rotate(-1.5deg); }
+  .pov-title { font: 800 30px/1 var(--display); letter-spacing: -.02em; margin: 12px 0 18px; }
+  .pov-shot { border: 1px solid var(--line); padding: 16px; display: grid; gap: 8px; position: relative; }
+  .pov-shot span { height: 8px; background: var(--line); width: 80%; } .pov-shot span.w { width: 55%; }
+  .pov-shot em { justify-self: end; font: 600 12px/1 var(--sans); font-style: normal; border: 1.5px dashed var(--muted); padding: 8px 14px; margin-top: 40px; color: var(--muted); outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 2px; }
+  .pov-page .note { margin: 18px 0; }
+  .pov-foot { display: flex; flex-wrap: wrap; gap: 6px; } .pov-foot span { font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 6px 8px; color: var(--muted); }
+  @media (max-width: 860px) { .pov-copy, .pov-art { grid-column: 1 / -1; } .pov-page { transform: none; } }
+
+  .swap-intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .swaps { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; }
+  .swaps li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+  .swaps li:last-child { border-bottom: 1px solid var(--line); }
+  .swap-we { font-weight: 600; } .swap-you { font: italic 22px/1.2 var(--serif); color: var(--orange-ink); }
+  .swap-x { width: 40px; height: 40px; border-radius: 999px; background: var(--orange); color: var(--charcoal); display: grid; place-items: center; font-size: 18px; transition: transform .3s var(--ease); }
+  .swaps li:hover .swap-x { transform: rotate(180deg); }
+  @media (max-width: 860px) { .swap-intro, .swaps { grid-column: 1 / -1; } }
+
+  .founder-mark { grid-column: 1 / span 4; align-self: center; }
+  .founder-mark span { display: grid; place-items: center; aspect-ratio: 1; max-width: 300px; background: var(--forest); font: 800 clamp(120px, 16vw, 220px)/1 var(--display); color: var(--ivory); position: relative; }
+  .founder-mark span::after { content: "UP"; position: absolute; right: 14%; top: 12%; font-size: .28em; color: var(--orange); }
+  .founder-copy { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .founder blockquote { margin: 0; }
+  .founder-q { font: italic 400 clamp(28px, 3.2vw, 44px)/1.12 var(--serif); margin: 0; }
+  @media (max-width: 860px) { .founder-mark { display: none; } .founder-copy { grid-column: 1 / -1; } }
+
+  .cta .d-xl { max-width: 12em; margin-bottom: 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 32px; }
+</style>

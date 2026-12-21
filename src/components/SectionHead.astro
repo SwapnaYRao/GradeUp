@@ -1,0 +1,10 @@
+---
+import GradeLine from './GradeLine.astro';
+interface Props { label: string; step?: number; }
+const { label, step = 72 } = Astro.props;
+---
+<div class="sec-head reveal">
+  <span class="label">{label}</span>
+  <GradeLine step={step} />
+  <div style="margin-top:28px"><slot /></div>
+</div>

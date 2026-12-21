@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-forest">
+  <div class="wrap">
+    <p class="big" aria-label="Grade UP">GRADE<span class="up" aria-hidden="true">UP</span></p>
+    <div class="foot-cols">
+      <div>
+        <p class="h3" style="max-width:16em">World-class experience thinking, rooted in Cumbria.</p>
+        <p class="muted">{site.descriptor}<br />{site.location}</p>
+      </div>
+      <div>
+        <p class="label">Studio</p>
+        <ul>{site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}<li><a href="/contact/">Contact</a></li></ul>
+      </div>
+      <div>
+        <p class="label">Follow</p>
+        <ul>{site.social.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="label">Say hello</p>
+        <ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href="/contact/#pov">Ask for a free POV</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© {year} Grade UP. {site.tagline}</span>
+      <span><a href="/privacy/">Privacy</a> · Built to be fast, accessible and light on the planet.</span>
+    </div>
+  </div>
+</footer>

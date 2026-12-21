@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gradeup.studio/</loc></url>
-  <url><loc>https://gradeup.studio/what-we-do/</loc></url>
-  <url><loc>https://gradeup.studio/approach/</loc></url>
-  <url><loc>https://gradeup.studio/work/</loc></url>
-  <url><loc>https://gradeup.studio/about/</loc></url>
-  <url><loc>https://gradeup.studio/contact/</loc></url>
-  <url><loc>https://gradeup.studio/privacy/</loc></url>
-  <url><loc>https://gradeup.studio/work/cafe-visibility-concept/</loc></url>
-  <url><loc>https://gradeup.studio/work/charity-pilot/</loc></url>
-  <url><loc>https://gradeup.studio/work/community-pilot/</loc></url>
-  <url><loc>https://gradeup.studio/work/grade-up-brand/</loc></url>
-  <url><loc>https://gradeup.studio/work/guest-house-booking-concept/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/work/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/about/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/contact/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/privacy/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/work/cafe-visibility-concept/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/work/grade-up-brand/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/work/guest-house-booking-concept/</loc></url>
+  <url><loc>https://gradeup-0jmn.netlify.app/work/little-lakeland/</loc></url>
 </urlset>

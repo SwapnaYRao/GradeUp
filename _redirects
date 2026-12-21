@@ -1,0 +1,6 @@
+# Pages merged into the home page
+/what-we-do/*          /#what-we-do   301
+/approach/*            /#what-we-do   301
+# Open slots that are no longer listed as projects
+/work/charity-pilot/*    /work/   301
+/work/community-pilot/*  /work/   301
